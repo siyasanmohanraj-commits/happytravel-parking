@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Netlify working directory (auto-generated during builds)
+.netlify/
+
+# Logs
+npm-debug.log*

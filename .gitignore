@@ -1,0 +1,2 @@
+# Netlify working directory (resolved config, plugin cache, deploy state)
+.netlify/
