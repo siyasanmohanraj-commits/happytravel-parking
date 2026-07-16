@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HappyTravel Parking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; font-family: 'Inter', sans-serif; background: #F5F8FD; overflow-x: hidden; }
+      .fu { animation: fadeUp .3s ease; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+
+      /* Responsive tables: scroll horizontally instead of breaking layout */
+      .rtable { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .rtable thead, .rtable tbody, .rtable tr { display: table; width: 100%; table-layout: fixed; }
+
+      /* Mobile breakpoint */
+      @media (max-width: 760px) {
+        body { font-size: 15px; }
+
+        /* Login screen: stack branding above form, drop fixed widths */
+        .login-split { flex-direction: column !important; max-width: 420px !important; }
+        .login-brand { padding: 1.75rem 1.5rem !important; }
+        .login-form-panel { width: 100% !important; padding: 1.75rem 1.5rem !important; }
+
+        /* Dashboard stat cards: 2 per row instead of 4 */
+        .grid-4 { grid-template-columns: repeat(2, 1fr) !important; }
+
+        /* Dashboard 3-column panels: stack */
+        .grid-3 { grid-template-columns: 1fr !important; }
+
+        /* Booking detail: sidebar drops below main content */
+        .detail-grid { grid-template-columns: 1fr !important; }
+
+        /* Tables: allow horizontal scroll, shrink font/padding a touch */
+        .rtable { font-size: 12px; }
+        .rtable th, .rtable td { padding: 8px 10px !important; }
+        .rtable thead, .rtable tbody, .rtable tr { min-width: 640px; }
+
+        /* Any 2-column form grids collapse to 1 column on very small screens */
+        .form-grid-2 { grid-template-columns: 1fr !important; }
+      }
+
+      @media (max-width: 420px) {
+        .grid-4 { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
