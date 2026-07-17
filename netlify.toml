@@ -1,0 +1,23 @@
+[build]
+  # The site lives in the happytravel-parking/ subdirectory.
+  # Netlify changes into this folder to install dependencies and build.
+  base = "happytravel-parking/"
+  # Install dependencies explicitly before building. This guarantees the
+  # Vite CLI (a project dependency) is present on PATH and avoids the
+  # "sh: vite: not found" (exit 127) failure.
+  command = "npm install && npm run build"
+  # Publish path is relative to the base directory -> happytravel-parking/dist
+  publish = "dist"
+
+[build.environment]
+  # This is a Vite + React single-page app, NOT a Next.js site. The
+  # @netlify/plugin-nextjs runtime is still enabled in the Netlify UI, and its
+  # onBuild step fails when it cannot find Next.js output in the publish dir.
+  # Skip the plugin so it does not run against this Vite build.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+# SPA fallback so client-side routes resolve to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
